@@ -1,110 +1,52 @@
-( function () {
+(() => {
+	const markerHeight = 5;
+	const resetDelay = 2000;
+	const marker = document.createElement('div');
+	marker.setAttribute('aria-hidden', 'true');
+	Object.assign(marker.style, {
+		position: 'fixed',
+		left: '0',
+		right: '0',
+		height: `${markerHeight}px`,
+		backgroundColor: 'red',
+		zIndex: '2147483647',
+		pointerEvents: 'none',
+		display: 'none',
+	});
+	document.documentElement.append(marker);
 
-/// <reference path="../typings/jquery/jquery.d.ts"/>
-	
-var height = window.innerHeight, 
-	yOffSet = window.pageYOffset,
-	flag = 0,
-	timerId,
-	tempScrollTop = 0, 
-	curentScrollTop = 0,
-	highest_index = 0;
+	let anchorScrollY = window.scrollY;
+	let previousScrollY = anchorScrollY;
+	let resetTimer;
 
-//max z-index	
-var elements = document.getElementsByTagName('*');
-for (var i = 0; i < elements.length - 1; i++) {
-    if (parseInt(elements[i].style.zIndex) > highest_index) {
-        highest_index = parseInt(elements[i].style.zIndex);
-    };
-};
-var zIndex = highest_index + 10;
+	function resetMarker() {
+		window.clearTimeout(resetTimer);
+		anchorScrollY = window.scrollY;
+		previousScrollY = anchorScrollY;
+		marker.style.display = 'none';
+	}
 
-$('body').append('<div id="marker"></div>');
+	window.addEventListener('scroll', () => {
+		const scrollY = window.scrollY;
+		if (scrollY === previousScrollY) return;
 
-var marker = $('#marker');
+		const scrollingDown = scrollY > previousScrollY;
+		previousScrollY = scrollY;
 
-marker.css({
-				"background-color": "red",
-				"position": "absolute",
-				"z-index": zIndex,
-				"width": "100%", 
-				"height": "5px"
-			});
-marker.hide();
+		// Keep the line at the edge of the reference viewport as the page moves.
+		const edge = scrollingDown ? window.innerHeight : -markerHeight;
+		const top = anchorScrollY - scrollY + edge;
 
-//new marker's coordinates when resize
-function resazing () {
-	height = window.innerHeight; 
-	yOffSet = window.pageYOffset;
-	marker.css("top", height + yOffSet + "px");
-};
+		if (top + markerHeight <= 0 || top >= window.innerHeight) {
+			resetMarker();
+			return;
+		}
 
-//new marker's coordinates when scroll
-function scrolling (direction) {
-	
-	if (direction === 'down') {		
-		height = window.innerHeight;
-		yOffSet = window.pageYOffset;
-		marker.css("top", height + yOffSet + "px");		
-	} else if (direction === "up") {		
-		yOffSet = window.pageYOffset;
-		marker.css("top", yOffSet - 5 + "px");	
-	};
-};
+		marker.style.top = `${top}px`;
+		marker.style.display = 'block';
+		window.clearTimeout(resetTimer);
+		resetTimer = window.setTimeout(resetMarker, resetDelay);
+	}, { passive: true });
 
-//if resize
-$(window).on('resize', function () {
-	resazing();
-});
-
-//if scroll		
-$(window).on('scroll', function () {
-	
-	marker.show();
-	
-	//determine the direction of the scroll	
-	curentScrollTop = $(window).scrollTop();
-	//scroll down
-	if (tempScrollTop < curentScrollTop) {	
-		if (flag === 1) {			
-			clearTimeout(timerId);
-			flag = 0;			
-		};
-				
-		marker.css("top", height + yOffSet + "px");
-		
-		//the highest location of the marker
-		var coords = marker.offset().top - window.pageYOffset;
-	
-		if (coords <= 5) {			
-			scrolling('down');	
-		} else {			
-			flag = 1;
-			timerId = setTimeout(function() {				
-				scrolling('down');				
-			}, 2000);	
-		};		
-	} else if (tempScrollTop > curentScrollTop) {
-		//scroll up
-		if (flag === 1) {			
-			clearTimeout(timerId);
-			flag = 0;			
-		};
-		
-		marker.css("top", yOffSet - 5 + "px");
-	
-		coords = (window.pageYOffset + innerHeight) - marker.offset().top;
-	
-		if (coords <= 5) {			
-			scrolling('up');	
-		} else {			
-			flag = 1;
-			timerId = setTimeout(function() {				
-				scrolling('up');				
-			}, 2000);
-		};
-	};
-	tempScrollTop = curentScrollTop;
-});
-
-}) ();
+	window.addEventListener('resize', resetMarker);
+})();

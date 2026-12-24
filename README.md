@@ -1,13 +1,14 @@
-The extension for Google Chrome.
+# Marker scrolling
 
-The extension adds an extra line at the bottom or top of the web page,
-which will help to determine the location of viewing while scrolling.
-After scrolling, over time, the line will be moved to the borders of the page.
-The extension does not track the user's actions and did not exchange any data with third parties. 
-Also, the extension does not modify the content of page.
+Marker scrolling is a Chrome extension that helps you pick up where you left off when scrolling a web page. A red line marks the previous bottom edge when scrolling down and the previous top edge when scrolling up. After two seconds without scrolling, the line resets to the viewport edge.
 
-Расширение добавляет дополнительную строку в нижней или верхней части веб-страницы,
-которaя поможет определить местоположение просмотра во время прокрутки.
-После прокрутки, с течением времени, линия будет перемещена к границе странице.
-Расширение не отслеживает действия пользователя и не отправляет никакие данные третьим лицам.
-Кроме того, расширение не изменяет содержимое страницы.
+The extension uses Manifest V3 and runs on HTTP and HTTPS pages. It does not track your activity or send data over the network.
+
+## Load the extension locally
+
+1. Clone or download this repository.
+2. In Chrome, open `chrome://extensions` and enable **Developer mode**.
+3. Select **Load unpacked** and choose the repository folder containing `manifest.json`.
+4. Open a long web page and scroll in both directions to try the marker.
+
+After editing the source, reload the extension on `chrome://extensions`, then refresh the page you are testing. The source runs directly in Chrome with no build step or dependencies to install.
