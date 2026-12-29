@@ -72,6 +72,10 @@
     border: 0;
 }
 
+#pdf-output {
+    margin-inline-start: auto;
+}
+
 .pdf-tools,
 .pdf-zoom {
     gap: 2px;
@@ -158,6 +162,43 @@
 #pdf-draw { --pdf-icon: url('../vendor/pdfjs/web/images/toolbarButton-editorInk.svg'); }
 #pdf-highlight { --pdf-icon: url('../vendor/pdfjs/web/images/toolbarButton-editorHighlight.svg'); }
 #pdf-delete-annotation { --pdf-icon: url('../vendor/pdfjs/web/images/editor-toolbar-delete.svg'); }
+#pdf-save { --pdf-icon: url('../vendor/pdfjs/web/images/toolbarButton-download.svg'); }
+#pdf-print { --pdf-icon: url('../vendor/pdfjs/web/images/toolbarButton-print.svg'); }
+
+#pdf-print-pages {
+    display: none;
+}
+
+@media print {
+    .pdf-page.pdf-printing {
+        display: block;
+        height: auto;
+        overflow: visible;
+        margin: 0;
+    }
+
+    .pdf-printing > :is(.pdf-toolbar, .pdf-workspace) {
+        display: none;
+    }
+
+    .pdf-printing #pdf-print-pages {
+        display: block;
+    }
+
+    #pdf-print-pages > div {
+        break-inside: avoid;
+    }
+
+    #pdf-print-pages > div + div {
+        break-before: page;
+    }
+
+    #pdf-print-pages img {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+}
 
 .pdf-value {
     color: var(--muted);

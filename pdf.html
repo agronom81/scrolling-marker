@@ -76,6 +76,15 @@
                     </button>
                 </div>
             </fieldset>
+            <fieldset class="pdf-toolgroup" id="pdf-output" aria-label="Save and print" disabled>
+                <button class="pdf-icon-button" type="button" id="pdf-save" aria-label="Save PDF copy with annotations"
+                    title="Save PDF copy with annotations">
+                    <span class="pdf-icon pdf-icon-mask" aria-hidden="true"></span>
+                </button>
+                <button class="pdf-icon-button" type="button" id="pdf-print" aria-label="Print PDF" title="Print PDF">
+                    <span class="pdf-icon pdf-icon-mask" aria-hidden="true"></span>
+                </button>
+            </fieldset>
         </div>
         <div class="pdf-editor-options" id="pdf-editor-options" hidden>
             <div class="pdf-toolgroup" id="pdf-text-options" hidden>
@@ -93,7 +102,7 @@
                 aria-label="Delete selected annotation" title="Delete selected annotation" disabled>
                 <span class="pdf-icon pdf-icon-mask" aria-hidden="true"></span>
             </button>
-            <small>Edits are kept in this tab.</small>
+            <small>Save a PDF copy to keep your edits.</small>
         </div>
     </header>
     <main class="pdf-workspace">
@@ -108,6 +117,7 @@
             <p id="pdf-viewer-status" role="status">Loading PDF…</p>
         </div>
     </main>
+    <div id="pdf-print-pages" aria-hidden="true"></div>
     <script src="js/settings.js"></script>
     <script src="js/marker.js"></script>
     <script src="js/pdf-assets.js"></script>

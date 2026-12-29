@@ -1,5 +1,6 @@
 import { AnnotationEditorType, getDocument, GlobalWorkerOptions, PasswordResponses } from '../vendor/pdfjs/build/pdf.min.mjs';
-import { EventBus, PDFLinkService, PDFViewer } from '../vendor/pdfjs/web/pdf_viewer.mjs';
+import { DownloadManager, EventBus, PDFLinkService, PDFViewer } from '../vendor/pdfjs/web/pdf_viewer.mjs';
+import { printPdf } from './pdf-print.mjs';
 import { setupPdfToolbar } from './pdf-toolbar.mjs';
 import { setupPdfSidebar } from './pdf-sidebar.mjs';
 
@@ -10,6 +11,8 @@ const fileInput = document.getElementById('pdf-local');
 const documentName = document.getElementById('pdf-name');
 const status = document.getElementById('pdf-viewer-status');
 const container = document.getElementById('pdf-scroll');
+const output = document.getElementById('pdf-output');
+const downloadManager = new DownloadManager();
 const eventBus = new EventBus();
 const linkService = new PDFLinkService({ eventBus, externalLinkTarget: 2 });
 const viewer = new PDFViewer({
@@ -22,14 +25,17 @@ const viewer = new PDFViewer({
 });
 linkService.setViewer(viewer);
 let loadingTask;
+let editorManager;
 let initialHash = '';
 
 eventBus.on('pagesinit', () => {
 	viewer.currentScaleValue = 'page-width';
 	if (initialHash) linkService.setHash(initialHash);
 	status.textContent = '';
+	output.disabled = false;
 	container.focus({ preventScroll: true });
 });
+eventBus.on('annotationeditoruimanager', ({ uiManager }) => { editorManager = uiManager; });
 const resetToolbar = setupPdfToolbar(viewer, eventBus);
 setupPdfSidebar(viewer, eventBus);
 eventBus.on('pagerendered', ({ error }) => {
@@ -40,6 +46,8 @@ async function openDocument(source) {
 	const { version, ready } = await getPdfCacheStatus();
 	if (!ready) throw new Error('Enable PDF.js in the extension settings first.');
 
+	output.disabled = true;
+	editorManager = null;
 	viewer.setDocument(null);
 	linkService.setDocument(null);
 	resetToolbar();
@@ -84,6 +92,34 @@ function showError(error) {
 	console.error(error);
 	status.textContent = error.message || 'Could not open this PDF.';
 }
+
+async function runOutputAction(message, action) {
+	const pdf = viewer.pdfDocument;
+	if (!pdf || output.disabled) return;
+
+	output.disabled = chooseFile.disabled = true;
+	status.textContent = message;
+	try {
+		editorManager?.endCurrentEditing();
+		await action(pdf);
+		status.textContent = '';
+	} catch (error) {
+		showError(error);
+	} finally {
+		output.disabled = chooseFile.disabled = false;
+	}
+}
+
+document.getElementById('pdf-save').addEventListener('click', () => {
+	runOutputAction('Saving PDF…', async (pdf) => {
+		const filename = documentName.textContent.replace(/\.pdf$/i, '') + '-annotated.pdf';
+		const data = await (pdf.annotationStorage.size ? pdf.saveDocument() : pdf.getData());
+		downloadManager.downloadData(data, filename, 'application/pdf');
+	});
+});
+document.getElementById('pdf-print').addEventListener('click', () => {
+	runOutputAction('Preparing PDF for printing…', (pdf) => printPdf(pdf, viewer.pagesRotation));
+});
 
 chooseFile.addEventListener('click', () => fileInput.click());
 fileInput.addEventListener('change', async () => {
