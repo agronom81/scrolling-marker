@@ -1,11 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Marker scrolling</title>
+    <link rel="stylesheet" href="css/material.css">
 </head>
-<body>
-    <div align="center">
-		<h3>Marker scrolling</h3>
-	</div>
- </body>
+<body class="popup">
+    <main class="surface popup-card">
+        <header class="app-header">
+            <img class="app-icon" src="img/48.png" width="40" height="40" alt="">
+            <h1>Marker scrolling</h1>
+        </header>
+        <button class="filled-button popup-button" type="button" id="settings">
+            Settings
+            <span aria-hidden="true">↗</span>
+        </button>
+        <button class="filled-button popup-button" type="button" id="open-pdf" disabled>
+            Open PDF with marker
+            <span aria-hidden="true">↗</span>
+        </button>
+        <p id="pdf-popup-status" role="status"></p>
+        <input type="file" id="pdf-file" accept="application/pdf,.pdf" hidden>
+    </main>
+    <script src="js/pdf-assets.js"></script>
+    <script src="js/pdf-file.js"></script>
+    <script src="js/popup.js"></script>
+</body>
 </html>

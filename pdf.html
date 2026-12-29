@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PDF with marker</title>
+    <link rel="stylesheet" href="css/material.css">
+    <link rel="stylesheet" href="vendor/pdfjs/web/pdf_viewer.css">
+    <link rel="stylesheet" href="css/pdf.css">
+</head>
+<body class="pdf-page">
+    <header class="pdf-toolbar">
+        <div class="pdf-titlebar">
+            <h1 id="pdf-name">PDF with marker</h1>
+            <button class="filled-button" id="pdf-choose" type="button">Open PDF file</button>
+            <input id="pdf-local" type="file" accept="application/pdf,.pdf" hidden>
+        </div>
+        <div class="pdf-toolstrip">
+            <fieldset class="pdf-toolgroup" id="pdf-navigation" aria-label="Page and zoom" disabled>
+                <label class="pdf-value">Page
+                    <input id="pdf-page-number" type="number" min="1" step="1" inputmode="numeric" autocomplete="off">
+                    <span id="pdf-page-count"></span>
+                </label>
+                <div class="pdf-zoom">
+                    <button type="button" id="pdf-zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+                    <label class="pdf-value">
+                        <input id="pdf-zoom" type="number" min="10" max="2500" step="any"
+                            inputmode="numeric" aria-label="Zoom percentage" autocomplete="off">
+                        <span aria-hidden="true">%</span>
+                    </label>
+                    <button type="button" id="pdf-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+                </div>
+                <button type="button" id="pdf-fit-width" aria-pressed="false">Fit width</button>
+                <button type="button" id="pdf-fit-page" aria-pressed="false">Fit page</button>
+                <button type="button" id="pdf-rotate" aria-label="Rotate clockwise" title="Rotate clockwise">Rotate ↻</button>
+            </fieldset>
+            <fieldset class="pdf-toolgroup" id="pdf-annotations" aria-label="Annotations" disabled>
+                <button type="button" id="pdf-text" aria-pressed="false">Text</button>
+                <button type="button" id="pdf-draw" aria-pressed="false">Draw</button>
+                <button type="button" id="pdf-highlight" aria-pressed="false">Highlight</button>
+                <button type="button" id="pdf-undo" disabled>Undo</button>
+                <button type="button" id="pdf-redo" disabled>Redo</button>
+            </fieldset>
+        </div>
+        <div class="pdf-editor-options" id="pdf-editor-options" hidden>
+            <div class="pdf-toolgroup" id="pdf-text-options" hidden>
+                <label class="pdf-value">Text size <input id="pdf-text-size" type="number" min="5" max="100" value="10"> pt</label>
+                <label class="pdf-value">Text color <input id="pdf-text-color" type="color" value="#000000"></label>
+            </div>
+            <div class="pdf-toolgroup" id="pdf-draw-options" hidden>
+                <label class="pdf-value">Stroke width <input id="pdf-draw-size" type="number" min="1" max="20" step="0.5" value="1"> pt</label>
+                <label class="pdf-value">Ink color <input id="pdf-draw-color" type="color" value="#000000"></label>
+            </div>
+            <div class="pdf-toolgroup" id="pdf-highlight-options" hidden>
+                <label class="pdf-value">Highlight color <input id="pdf-highlight-color" type="color" value="#fff066"></label>
+            </div>
+            <button type="button" id="pdf-delete-annotation" disabled>Delete selected</button>
+            <small>Edits are kept in this tab.</small>
+        </div>
+    </header>
+    <main class="pdf-stage">
+        <div id="pdf-scroll" aria-label="PDF document" tabindex="0">
+            <div id="pdf-viewer" class="pdfViewer"></div>
+        </div>
+        <div class="pdf-marker-overlay" data-marker-overlay aria-hidden="true"></div>
+        <p id="pdf-viewer-status" role="status">Loading PDF…</p>
+    </main>
+    <script src="js/settings.js"></script>
+    <script src="js/marker.js"></script>
+    <script src="js/pdf-assets.js"></script>
+    <script src="js/pdf-file.js"></script>
+    <script type="module" src="js/pdf-viewer.mjs"></script>
+</body>
+</html>

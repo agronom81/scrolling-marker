@@ -1,8 +1,21 @@
 # Marker scrolling
 
-Marker scrolling is a Chrome extension that helps you pick up where you left off when scrolling a web page. A red line marks the previous bottom edge when scrolling down and the previous top edge when scrolling up. After two seconds without scrolling, the line resets to the viewport edge.
+Marker scrolling is a Chrome extension that helps you pick up where you left off when scrolling a web page. By default, a red, 5 px line marks the previous bottom edge when scrolling down and the previous top edge when scrolling up. The line disappears after two seconds without scrolling.
 
-The extension uses Manifest V3 and runs on HTTP and HTTPS pages. It does not track your activity or send data over the network.
+Click the toolbar icon and open **Settings** to choose a solid color or a two-color gradient, adjust line thickness and opacity, and set the time before the line disappears. You can preview the line before saving. Chrome stores your preferences locally and applies them to pages where the extension is already active.
+
+The extension uses Manifest V3 and adds the marker to HTTP and HTTPS pages. It does not track your activity.
+
+## Read PDFs with the marker
+
+1. In **Settings**, select **Enable PDF.js** and wait for the cache check to finish. Expand **PDF.js cache files** to see the result for each file. Use **Reload cache** to refresh all the bundled files.
+2. From the toolbar popup, select **Open PDF with marker**. If Chrome is displaying a PDF, the extension opens that document in a new tab. From any other page, select a local PDF in the file picker.
+
+Enable **Allow access to file URLs** in the extension’s details to reopen a local PDF from Chrome’s native viewer. You can select a local file in the file picker without that permission.
+
+The PDF viewer supports page selection, zoom, fit width, fit page, and rotation. Text notes, drawings, and highlights share Undo and Redo. Edits are kept in the viewer tab.
+
+The packaged Mozilla PDF.js `pdfjs-dist` 6.5.438 files are cached locally at activation. PDF.js requests an online PDF from its original address and processes local files in the browser. **Disable PDF.js and clear cache** removes the asset cache.
 
 ## Load the extension locally
 

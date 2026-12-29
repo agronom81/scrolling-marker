@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Marker scrolling settings</title>
+    <link rel="stylesheet" href="css/material.css">
+</head>
+<body>
+    <main class="settings-page">
+        <header class="app-header">
+            <img class="app-icon" src="img/48.png" width="40" height="40" alt="">
+            <span>Marker scrolling</span>
+        </header>
+        <h1>Marker settings</h1>
+
+        <form id="settings" class="settings-layout">
+            <fieldset id="controls" class="surface controls" aria-label="Marker settings" disabled>
+                <fieldset class="color-mode">
+                    <legend>Color mode</legend>
+                    <div class="segmented">
+                        <input id="solid" name="colorMode" type="radio" checked>
+                        <label for="solid">Solid</label>
+                        <input id="gradient" name="colorMode" type="radio">
+                        <label for="gradient">Gradient</label>
+                    </div>
+                </fieldset>
+
+                <div class="setting">
+                    <label id="colorLabel" for="color">Line color</label>
+                    <input id="color" type="color">
+                </div>
+                <div class="setting" id="gradientEndRow" hidden>
+                    <label for="gradientEndColor">End color</label>
+                    <input id="gradientEndColor" type="color">
+                </div>
+
+                <div class="slider-field">
+                    <label for="opacity">Opacity</label>
+                    <output id="opacityValue" aria-hidden="true">100%</output>
+                    <input id="opacity" type="range" min="0" max="100" value="100">
+                </div>
+
+                <div class="setting">
+                    <label for="thickness">Line thickness (px)</label>
+                    <input id="thickness" type="number" min="1" max="30" step="1" required>
+                </div>
+                <div class="setting">
+                    <label for="delaySeconds">Hide after scrolling stops (seconds)</label>
+                    <input id="delaySeconds" type="number" min="0.1" max="60" step="0.1" required>
+                </div>
+
+                <footer class="form-actions">
+                    <button class="filled-button" type="submit">Save settings</button>
+                    <p id="status" role="status"></p>
+                </footer>
+            </fieldset>
+
+            <section class="surface preview" aria-labelledby="preview-title">
+                <h2 id="preview-title">Line preview</h2>
+                <div class="preview-area" aria-hidden="true">
+                    <div id="preview"></div>
+                </div>
+            </section>
+        </form>
+        <section class="surface pdf-settings" aria-labelledby="pdf-title">
+            <h2 id="pdf-title">PDF documents</h2>
+            <p>Enable PDF.js to read PDFs with your scroll marker in a separate tab. Setup copies the packaged files to this browser’s local cache. Your PDF is processed in Chrome.</p>
+            <p>To reopen a local PDF already showing in Chrome, allow access to file URLs in the extension’s details. You can also select a local file directly.</p>
+            <fieldset id="pdf-controls" class="pdf-controls" disabled>
+                <div class="pdf-cache-actions">
+                    <button class="filled-button" type="button" id="pdf-toggle">Enable PDF.js</button>
+                    <button class="filled-button pdf-cache-reload" type="button" id="pdf-reload" disabled>Reload cache</button>
+                </div>
+                <progress id="pdf-progress" value="0" max="1" aria-label="PDF.js cache progress"></progress>
+                <p id="pdf-status" role="status">Checking the PDF.js cache…</p>
+                <details>
+                    <summary>PDF.js cache files</summary>
+                    <ul id="pdf-files"></ul>
+                </details>
+            </fieldset>
+        </section>
+    </main>
+    <script src="js/settings.js"></script>
+    <script src="js/options.js"></script>
+    <script src="js/pdf-assets.js"></script>
+    <script src="js/pdf-options.js"></script>
+</body>
+</html>

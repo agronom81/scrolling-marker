@@ -1,0 +1,155 @@
+.pdf-page {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.pdf-toolbar {
+    background: var(--surface-card);
+    border-bottom: 1px solid var(--outline-variant);
+}
+
+.pdf-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+}
+
+.pdf-toolbar h1 {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    margin: 0;
+    font-size: 1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pdf-titlebar .filled-button {
+    flex-shrink: 0;
+}
+
+.pdf-toolstrip,
+.pdf-editor-options,
+.pdf-toolgroup,
+.pdf-zoom,
+.pdf-value {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pdf-toolstrip,
+.pdf-editor-options,
+.pdf-toolgroup {
+    flex-wrap: wrap;
+}
+
+.pdf-toolstrip {
+    padding: 0 16px 8px;
+    gap: 8px 16px;
+}
+
+.pdf-toolgroup {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.pdf-editor-options {
+    padding: 6px 16px;
+    background: var(--surface);
+    border-top: 1px solid var(--outline-variant);
+    gap: 6px 14px;
+}
+
+.pdf-toolgroup button,
+.pdf-editor-options button,
+.pdf-value input {
+    min-height: 32px;
+    color: var(--on-surface);
+    background: transparent;
+    border: 1px solid var(--outline-variant);
+    border-radius: 8px;
+}
+
+.pdf-toolgroup button,
+.pdf-editor-options button {
+    padding: 2px 9px;
+    cursor: pointer;
+}
+
+.pdf-toolgroup button:hover:not(:disabled),
+.pdf-editor-options button:hover:not(:disabled) {
+    background: var(--state-layer);
+}
+
+.pdf-toolgroup button[aria-pressed="true"] {
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+    border-color: var(--primary);
+}
+
+.pdf-toolgroup :disabled,
+.pdf-editor-options :disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.pdf-value {
+    color: var(--on-surface-variant);
+    white-space: nowrap;
+}
+
+.pdf-value input[type="number"] {
+    width: 4.2em;
+    padding: 2px 4px;
+    text-align: center;
+}
+
+.pdf-value input[type="color"] {
+    width: 38px;
+    padding: 2px;
+}
+
+.pdf-editor-options small {
+    color: var(--on-surface-variant);
+}
+
+.pdf-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    background: var(--surface-container);
+}
+
+#pdf-scroll,
+.pdf-marker-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+#pdf-scroll {
+    overflow: auto;
+}
+
+.pdf-marker-overlay {
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#pdf-viewer-status {
+    position: relative;
+    width: fit-content;
+    margin: 24px auto;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--surface-card);
+}
+
+#pdf-viewer-status:empty {
+    display: none;
+}
