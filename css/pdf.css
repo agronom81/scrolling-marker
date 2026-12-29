@@ -3,6 +3,7 @@
     flex-direction: column;
     height: 100dvh;
     overflow: hidden;
+    --pdf-control-surface: var(--surface-container);
 }
 
 .pdf-toolbar {
@@ -14,7 +15,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 8px 16px;
+    padding: 8px 16px 6px;
 }
 
 .pdf-toolbar h1 {
@@ -28,12 +29,16 @@
 }
 
 .pdf-titlebar .filled-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     flex-shrink: 0;
 }
 
 .pdf-toolstrip,
 .pdf-editor-options,
 .pdf-toolgroup,
+.pdf-tools,
 .pdf-zoom,
 .pdf-value {
     display: flex;
@@ -48,7 +53,7 @@
 }
 
 .pdf-toolstrip {
-    padding: 0 16px 8px;
+    padding: 2px 16px 8px;
     gap: 8px 16px;
 }
 
@@ -59,6 +64,15 @@
     border: 0;
 }
 
+.pdf-tools,
+.pdf-zoom {
+    gap: 2px;
+}
+
+.pdf-page-picker {
+    margin-inline-end: 4px;
+}
+
 .pdf-editor-options {
     padding: 6px 16px;
     background: var(--surface);
@@ -66,48 +80,121 @@
     gap: 6px 14px;
 }
 
-.pdf-toolgroup button,
-.pdf-editor-options button,
-.pdf-value input {
-    min-height: 32px;
+.pdf-icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
     color: var(--on-surface);
     background: transparent;
-    border: 1px solid var(--outline-variant);
-    border-radius: 8px;
-}
-
-.pdf-toolgroup button,
-.pdf-editor-options button {
-    padding: 2px 9px;
+    border: 0;
+    border-radius: 50%;
     cursor: pointer;
 }
 
-.pdf-toolgroup button:hover:not(:disabled),
-.pdf-editor-options button:hover:not(:disabled) {
+.pdf-icon-button:hover:not(:disabled) {
     background: var(--state-layer);
 }
 
-.pdf-toolgroup button[aria-pressed="true"] {
+.pdf-icon-button[aria-pressed="true"] {
     background: var(--secondary-container);
     color: var(--on-secondary-container);
-    border-color: var(--primary);
+}
+
+.pdf-icon-button[aria-pressed="true"]:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--secondary-container), var(--on-secondary-container) 10%);
 }
 
 .pdf-toolgroup :disabled,
 .pdf-editor-options :disabled {
-    opacity: 0.5;
+    opacity: 0.38;
     cursor: default;
 }
+
+.pdf-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    font-size: 23px;
+    line-height: 1;
+}
+
+.pdf-icon-mask {
+    background-color: currentColor;
+    mask: var(--pdf-icon) center / contain no-repeat;
+}
+
+.pdf-fit-width-symbol {
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    height: 16px;
+    font-size: 15px;
+}
+
+#pdf-choose { --pdf-icon: url('../vendor/pdfjs/web/images/toolbarButton-openFile.svg'); }
+#pdf-zoom-out { --pdf-icon: url('../vendor/pdfjs/web/images/toolbarButton-zoomOut.svg'); }
+#pdf-zoom-in { --pdf-icon: url('../vendor/pdfjs/web/images/toolbarButton-zoomIn.svg'); }
+#pdf-fit-page { --pdf-icon: url('../vendor/pdfjs/web/images/secondaryToolbarButton-scrollPage.svg'); }
+#pdf-rotate { --pdf-icon: url('../vendor/pdfjs/web/images/secondaryToolbarButton-rotateCw.svg'); }
+#pdf-text { --pdf-icon: url('../vendor/pdfjs/web/images/toolbarButton-editorFreeText.svg'); }
+#pdf-draw { --pdf-icon: url('../vendor/pdfjs/web/images/toolbarButton-editorInk.svg'); }
+#pdf-highlight { --pdf-icon: url('../vendor/pdfjs/web/images/toolbarButton-editorHighlight.svg'); }
+#pdf-delete-annotation { --pdf-icon: url('../vendor/pdfjs/web/images/editor-toolbar-delete.svg'); }
 
 .pdf-value {
     color: var(--on-surface-variant);
     white-space: nowrap;
 }
 
+.pdf-value input {
+    min-height: 32px;
+    color: var(--on-surface);
+    background: var(--pdf-control-surface);
+    border: 1px solid var(--outline-variant);
+    border-radius: 8px;
+}
+
 .pdf-value input[type="number"] {
     width: 4.2em;
     padding: 2px 4px;
     text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.pdf-page-picker input[type="number"],
+.pdf-zoom-value input[type="number"] {
+    width: 3.65em;
+    appearance: textfield;
+}
+
+.pdf-page-picker input::-webkit-inner-spin-button,
+.pdf-zoom-value input::-webkit-inner-spin-button {
+    appearance: none;
+}
+
+.pdf-zoom-value {
+    gap: 0;
+    padding-inline-end: 8px;
+    background: var(--pdf-control-surface);
+    border: 1px solid var(--outline-variant);
+    border-radius: 8px;
+}
+
+.pdf-zoom-value input[type="number"] {
+    background: transparent;
+    border: 0;
+    text-align: end;
+}
+
+.pdf-zoom-value:has(:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.pdf-zoom-value input:focus-visible {
+    outline: none;
 }
 
 .pdf-value input[type="color"] {
@@ -117,6 +204,17 @@
 
 .pdf-editor-options small {
     color: var(--on-surface-variant);
+}
+
+@media (forced-colors: active) {
+    .pdf-icon-mask {
+        forced-color-adjust: none;
+        background-color: ButtonText;
+    }
+
+    .pdf-icon-button[aria-pressed="true"] {
+        outline: 1px solid Highlight;
+    }
 }
 
 .pdf-stage {

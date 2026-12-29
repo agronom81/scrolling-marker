@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <title>PDF with marker</title>
     <link rel="stylesheet" href="css/material.css">
     <link rel="stylesheet" href="vendor/pdfjs/web/pdf_viewer.css">
@@ -12,34 +13,64 @@
     <header class="pdf-toolbar">
         <div class="pdf-titlebar">
             <h1 id="pdf-name">PDF with marker</h1>
-            <button class="filled-button" id="pdf-choose" type="button">Open PDF file</button>
+            <button class="filled-button" id="pdf-choose" type="button">
+                <span class="pdf-icon pdf-icon-mask" aria-hidden="true"></span>
+                Open PDF file
+            </button>
             <input id="pdf-local" type="file" accept="application/pdf,.pdf" hidden>
         </div>
         <div class="pdf-toolstrip">
             <fieldset class="pdf-toolgroup" id="pdf-navigation" aria-label="Page and zoom" disabled>
-                <label class="pdf-value">Page
-                    <input id="pdf-page-number" type="number" min="1" step="1" inputmode="numeric" autocomplete="off">
+                <div class="pdf-value pdf-page-picker">
+                    <input id="pdf-page-number" type="number" min="1" step="1" inputmode="numeric"
+                        aria-label="Page number" autocomplete="off">
                     <span id="pdf-page-count"></span>
-                </label>
+                </div>
                 <div class="pdf-zoom">
-                    <button type="button" id="pdf-zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
-                    <label class="pdf-value">
+                    <button class="pdf-icon-button" type="button" id="pdf-zoom-out" aria-label="Zoom out" title="Zoom out">
+                        <span class="pdf-icon pdf-icon-mask" aria-hidden="true"></span>
+                    </button>
+                    <label class="pdf-value pdf-zoom-value">
                         <input id="pdf-zoom" type="number" min="10" max="2500" step="any"
                             inputmode="numeric" aria-label="Zoom percentage" autocomplete="off">
                         <span aria-hidden="true">%</span>
                     </label>
-                    <button type="button" id="pdf-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+                    <button class="pdf-icon-button" type="button" id="pdf-zoom-in" aria-label="Zoom in" title="Zoom in">
+                        <span class="pdf-icon pdf-icon-mask" aria-hidden="true"></span>
+                    </button>
                 </div>
-                <button type="button" id="pdf-fit-width" aria-pressed="false">Fit width</button>
-                <button type="button" id="pdf-fit-page" aria-pressed="false">Fit page</button>
-                <button type="button" id="pdf-rotate" aria-label="Rotate clockwise" title="Rotate clockwise">Rotate ↻</button>
+                <div class="pdf-tools">
+                    <button class="pdf-icon-button" type="button" id="pdf-fit-width" aria-label="Fit width" title="Fit width" aria-pressed="false">
+                        <span class="pdf-icon pdf-fit-width-symbol" aria-hidden="true">↔</span>
+                    </button>
+                    <button class="pdf-icon-button" type="button" id="pdf-fit-page" aria-label="Fit page" title="Fit page" aria-pressed="false">
+                        <span class="pdf-icon pdf-icon-mask" aria-hidden="true"></span>
+                    </button>
+                    <button class="pdf-icon-button" type="button" id="pdf-rotate" aria-label="Rotate clockwise" title="Rotate clockwise">
+                        <span class="pdf-icon pdf-icon-mask" aria-hidden="true"></span>
+                    </button>
+                </div>
             </fieldset>
             <fieldset class="pdf-toolgroup" id="pdf-annotations" aria-label="Annotations" disabled>
-                <button type="button" id="pdf-text" aria-pressed="false">Text</button>
-                <button type="button" id="pdf-draw" aria-pressed="false">Draw</button>
-                <button type="button" id="pdf-highlight" aria-pressed="false">Highlight</button>
-                <button type="button" id="pdf-undo" disabled>Undo</button>
-                <button type="button" id="pdf-redo" disabled>Redo</button>
+                <div class="pdf-tools">
+                    <button class="pdf-icon-button" type="button" id="pdf-text" aria-label="Text annotation" title="Text annotation" aria-pressed="false">
+                        <span class="pdf-icon pdf-icon-mask" aria-hidden="true"></span>
+                    </button>
+                    <button class="pdf-icon-button" type="button" id="pdf-draw" aria-label="Draw" title="Draw" aria-pressed="false">
+                        <span class="pdf-icon pdf-icon-mask" aria-hidden="true"></span>
+                    </button>
+                    <button class="pdf-icon-button" type="button" id="pdf-highlight" aria-label="Highlight" title="Highlight" aria-pressed="false">
+                        <span class="pdf-icon pdf-icon-mask" aria-hidden="true"></span>
+                    </button>
+                </div>
+                <div class="pdf-tools">
+                    <button class="pdf-icon-button" type="button" id="pdf-undo" aria-label="Undo" title="Undo" disabled>
+                        <span class="pdf-icon" aria-hidden="true">↶</span>
+                    </button>
+                    <button class="pdf-icon-button" type="button" id="pdf-redo" aria-label="Redo" title="Redo" disabled>
+                        <span class="pdf-icon" aria-hidden="true">↷</span>
+                    </button>
+                </div>
             </fieldset>
         </div>
         <div class="pdf-editor-options" id="pdf-editor-options" hidden>
@@ -54,7 +85,10 @@
             <div class="pdf-toolgroup" id="pdf-highlight-options" hidden>
                 <label class="pdf-value">Highlight color <input id="pdf-highlight-color" type="color" value="#fff066"></label>
             </div>
-            <button type="button" id="pdf-delete-annotation" disabled>Delete selected</button>
+            <button class="pdf-icon-button" type="button" id="pdf-delete-annotation"
+                aria-label="Delete selected annotation" title="Delete selected annotation" disabled>
+                <span class="pdf-icon pdf-icon-mask" aria-hidden="true"></span>
+            </button>
             <small>Edits are kept in this tab.</small>
         </div>
     </header>
