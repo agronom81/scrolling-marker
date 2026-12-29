@@ -1,4 +1,5 @@
 const markerDefaults = Object.freeze({
+	mode: 'auto',
 	thickness: 5,
 	color: '#ff0000',
 	useGradient: false,

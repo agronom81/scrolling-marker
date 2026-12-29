@@ -1,6 +1,7 @@
 import { AnnotationEditorType, getDocument, GlobalWorkerOptions, PasswordResponses } from '../vendor/pdfjs/build/pdf.min.mjs';
 import { EventBus, PDFLinkService, PDFViewer } from '../vendor/pdfjs/web/pdf_viewer.mjs';
 import { setupPdfToolbar } from './pdf-toolbar.mjs';
+import { setupPdfSidebar } from './pdf-sidebar.mjs';
 
 GlobalWorkerOptions.workerSrc = pdfAssetUrl('build/pdf.worker.min.mjs');
 
@@ -30,6 +31,7 @@ eventBus.on('pagesinit', () => {
 	container.focus({ preventScroll: true });
 });
 const resetToolbar = setupPdfToolbar(viewer, eventBus);
+setupPdfSidebar(viewer, eventBus);
 eventBus.on('pagerendered', ({ error }) => {
 	if (error) showError(error);
 });

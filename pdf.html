@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>PDF with marker</title>
-    <link rel="stylesheet" href="css/material.css">
+    <link rel="stylesheet" href="css/extension-ui.css">
     <link rel="stylesheet" href="vendor/pdfjs/web/pdf_viewer.css">
     <link rel="stylesheet" href="css/pdf.css">
 </head>
@@ -21,6 +21,10 @@
         </div>
         <div class="pdf-toolstrip">
             <fieldset class="pdf-toolgroup" id="pdf-navigation" aria-label="Page and zoom" disabled>
+                <button class="pdf-icon-button" type="button" id="pdf-toggle-sidebar" aria-label="Page thumbnails"
+                    title="Page thumbnails" aria-controls="pdf-sidebar" aria-expanded="false">
+                    <span class="pdf-icon pdf-icon-mask" aria-hidden="true"></span>
+                </button>
                 <div class="pdf-value pdf-page-picker">
                     <input id="pdf-page-number" type="number" min="1" step="1" inputmode="numeric"
                         aria-label="Page number" autocomplete="off">
@@ -92,12 +96,17 @@
             <small>Edits are kept in this tab.</small>
         </div>
     </header>
-    <main class="pdf-stage">
-        <div id="pdf-scroll" aria-label="PDF document" tabindex="0">
-            <div id="pdf-viewer" class="pdfViewer"></div>
+    <main class="pdf-workspace">
+        <aside id="pdf-sidebar" aria-label="Page thumbnails" hidden>
+            <ol id="pdf-thumbnails"></ol>
+        </aside>
+        <div class="pdf-stage">
+            <div id="pdf-scroll" aria-label="PDF document" tabindex="0">
+                <div id="pdf-viewer" class="pdfViewer"></div>
+            </div>
+            <div class="pdf-marker-overlay" data-marker-overlay aria-hidden="true"></div>
+            <p id="pdf-viewer-status" role="status">Loading PDF…</p>
         </div>
-        <div class="pdf-marker-overlay" data-marker-overlay aria-hidden="true"></div>
-        <p id="pdf-viewer-status" role="status">Loading PDF…</p>
     </main>
     <script src="js/settings.js"></script>
     <script src="js/marker.js"></script>

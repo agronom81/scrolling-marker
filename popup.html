@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Marker scrolling</title>
-    <link rel="stylesheet" href="css/material.css">
+    <link rel="stylesheet" href="css/extension-ui.css">
 </head>
 <body class="popup">
     <main class="surface popup-card">
@@ -12,17 +12,30 @@
             <img class="app-icon" src="img/48.png" width="40" height="40" alt="">
             <h1>Marker scrolling</h1>
         </header>
-        <button class="filled-button popup-button" type="button" id="settings">
-            Settings
-            <span aria-hidden="true">↗</span>
-        </button>
-        <button class="filled-button popup-button" type="button" id="open-pdf" disabled>
-            Open PDF with marker
-            <span aria-hidden="true">↗</span>
-        </button>
-        <p id="pdf-popup-status" role="status"></p>
+        <fieldset class="marker-mode" id="marker-mode" disabled>
+            <legend>Marker mode</legend>
+            <div class="segmented">
+                <input id="mode-auto" name="markerMode" type="radio" value="auto" checked>
+                <label for="mode-auto">Auto</label>
+                <input id="mode-manual" name="markerMode" type="radio" value="manual">
+                <label for="mode-manual">Manual</label>
+            </div>
+        </fieldset>
+        <p class="popup-status" id="marker-mode-status" role="status"></p>
+        <div class="popup-actions">
+            <button class="filled-button popup-button" type="button" id="settings">
+                Settings
+                <span aria-hidden="true">↗</span>
+            </button>
+            <button class="outline-button popup-button" type="button" id="open-pdf" disabled>
+                Open PDF with marker
+                <span aria-hidden="true">↗</span>
+            </button>
+            <p class="popup-status" id="pdf-popup-status" role="status"></p>
+        </div>
         <input type="file" id="pdf-file" accept="application/pdf,.pdf" hidden>
     </main>
+    <script src="js/settings.js"></script>
     <script src="js/pdf-assets.js"></script>
     <script src="js/pdf-file.js"></script>
     <script src="js/popup.js"></script>

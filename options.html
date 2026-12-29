@@ -4,17 +4,29 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Marker scrolling settings</title>
-    <link rel="stylesheet" href="css/material.css">
+    <link rel="stylesheet" href="css/extension-ui.css">
 </head>
 <body>
     <main class="settings-page">
         <header class="app-header">
             <img class="app-icon" src="img/48.png" width="40" height="40" alt="">
-            <span>Marker scrolling</span>
+            <div>
+                <span class="app-name">Marker scrolling</span>
+                <h1>Marker settings</h1>
+            </div>
         </header>
-        <h1>Marker settings</h1>
 
         <form id="settings" class="settings-layout">
+            <section class="surface preview" aria-labelledby="preview-title">
+                <h2 id="preview-title">Line preview</h2>
+                <div class="preview-window" aria-hidden="true">
+                    <div class="preview-toolbar"></div>
+                    <div class="preview-area">
+                        <div id="preview"></div>
+                    </div>
+                </div>
+            </section>
+
             <fieldset id="controls" class="surface controls" aria-label="Marker settings" disabled>
                 <fieldset class="color-mode">
                     <legend>Color mode</legend>
@@ -55,13 +67,6 @@
                     <p id="status" role="status"></p>
                 </footer>
             </fieldset>
-
-            <section class="surface preview" aria-labelledby="preview-title">
-                <h2 id="preview-title">Line preview</h2>
-                <div class="preview-area" aria-hidden="true">
-                    <div id="preview"></div>
-                </div>
-            </section>
         </form>
         <section class="surface pdf-settings" aria-labelledby="pdf-title">
             <h2 id="pdf-title">PDF documents</h2>
@@ -70,7 +75,7 @@
             <fieldset id="pdf-controls" class="pdf-controls" disabled>
                 <div class="pdf-cache-actions">
                     <button class="filled-button" type="button" id="pdf-toggle">Enable PDF.js</button>
-                    <button class="filled-button pdf-cache-reload" type="button" id="pdf-reload" disabled>Reload cache</button>
+                    <button class="outline-button" type="button" id="pdf-reload" disabled>Reload cache</button>
                 </div>
                 <progress id="pdf-progress" value="0" max="1" aria-label="PDF.js cache progress"></progress>
                 <p id="pdf-status" role="status">Checking the PDF.js cache…</p>

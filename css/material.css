@@ -102,14 +102,16 @@ input { font: inherit; }
     min-inline-size: 0;
 }
 
-.color-mode {
+.color-mode,
+.marker-mode {
     border: 0;
     margin: 0 0 16px;
     padding: 0;
     min-inline-size: 0;
 }
 
-.color-mode legend {
+.color-mode legend,
+.marker-mode legend {
     padding: 0;
     margin-bottom: 8px;
 }
@@ -264,6 +266,8 @@ input { font: inherit; }
 
 .popup-card { padding: 16px; }
 
+.marker-mode { margin: 16px 0 0; }
+
 .popup h1 {
     margin: 0;
     font-size: 1.125rem;
@@ -322,12 +326,12 @@ input { font: inherit; }
     overflow-wrap: anywhere;
 }
 
-#pdf-popup-status {
+.popup-status {
     margin: 12px 0 0;
     font-size: 0.875rem;
 }
 
-#pdf-popup-status:empty {
+.popup-status:empty {
     display: none;
 }
 

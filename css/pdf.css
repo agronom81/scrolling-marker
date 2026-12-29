@@ -3,12 +3,14 @@
     flex-direction: column;
     height: 100dvh;
     overflow: hidden;
-    --pdf-control-surface: var(--surface-container);
 }
 
 .pdf-toolbar {
-    background: var(--surface-card);
-    border-bottom: 1px solid var(--outline-variant);
+    flex: none;
+    max-block-size: 56dvh;
+    overflow: auto;
+    background: var(--panel);
+    border-block-end: 1px solid var(--divider);
 }
 
 .pdf-titlebar {
@@ -24,6 +26,7 @@
     overflow: hidden;
     margin: 0;
     font-size: 1rem;
+    letter-spacing: normal;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -52,6 +55,11 @@
     flex-wrap: wrap;
 }
 
+.pdf-toolstrip > .pdf-toolgroup + .pdf-toolgroup {
+    padding-inline-start: 8px;
+    border-inline-start: 1px solid var(--divider);
+}
+
 .pdf-toolstrip {
     padding: 2px 16px 8px;
     gap: 8px 16px;
@@ -75,35 +83,41 @@
 
 .pdf-editor-options {
     padding: 6px 16px;
-    background: var(--surface);
-    border-top: 1px solid var(--outline-variant);
+    background: var(--page);
+    border-block-start: 1px solid var(--divider);
     gap: 6px 14px;
 }
 
 .pdf-icon-button {
     display: inline-grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    inline-size: 44px;
+    block-size: 44px;
     padding: 0;
-    color: var(--on-surface);
+    color: var(--text);
     background: transparent;
-    border: 0;
-    border-radius: 50%;
-    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    transition: background-color var(--feedback-time), color var(--feedback-time);
 }
 
-.pdf-icon-button:hover:not(:disabled) {
-    background: var(--state-layer);
+.pdf-icon-button:enabled:hover {
+    background: var(--inset);
 }
 
-.pdf-icon-button[aria-pressed="true"] {
-    background: var(--secondary-container);
-    color: var(--on-secondary-container);
+.pdf-icon-button:is([aria-pressed="true"], [aria-expanded="true"]) {
+    background: var(--selected);
+    border-color: var(--primary);
+    color: var(--on-selected);
 }
 
-.pdf-icon-button[aria-pressed="true"]:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--secondary-container), var(--on-secondary-container) 10%);
+.pdf-icon-button:is([aria-pressed="true"], [aria-expanded="true"]):enabled:hover {
+    background: color-mix(in srgb, var(--selected), var(--on-selected) 10%);
+}
+
+.pdf-icon-button:disabled {
+    border-color: transparent;
+    background: transparent;
 }
 
 .pdf-toolgroup :disabled,
@@ -131,9 +145,11 @@
     border-radius: 3px;
     height: 16px;
     font-size: 15px;
+    line-height: 13px;
 }
 
 #pdf-choose { --pdf-icon: url('../vendor/pdfjs/web/images/toolbarButton-openFile.svg'); }
+#pdf-toggle-sidebar { --pdf-icon: url('../vendor/pdfjs/web/images/toolbarButton-viewsManagerToggle.svg'); }
 #pdf-zoom-out { --pdf-icon: url('../vendor/pdfjs/web/images/toolbarButton-zoomOut.svg'); }
 #pdf-zoom-in { --pdf-icon: url('../vendor/pdfjs/web/images/toolbarButton-zoomIn.svg'); }
 #pdf-fit-page { --pdf-icon: url('../vendor/pdfjs/web/images/secondaryToolbarButton-scrollPage.svg'); }
@@ -144,16 +160,16 @@
 #pdf-delete-annotation { --pdf-icon: url('../vendor/pdfjs/web/images/editor-toolbar-delete.svg'); }
 
 .pdf-value {
-    color: var(--on-surface-variant);
+    color: var(--muted);
     white-space: nowrap;
 }
 
 .pdf-value input {
-    min-height: 32px;
-    color: var(--on-surface);
-    background: var(--pdf-control-surface);
-    border: 1px solid var(--outline-variant);
-    border-radius: 8px;
+    min-block-size: 44px;
+    color: var(--text);
+    background: var(--inset);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-control);
 }
 
 .pdf-value input[type="number"] {
@@ -177,19 +193,23 @@
 .pdf-zoom-value {
     gap: 0;
     padding-inline-end: 8px;
-    background: var(--pdf-control-surface);
-    border: 1px solid var(--outline-variant);
-    border-radius: 8px;
+    background: var(--inset);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-control);
 }
 
+.pdf-zoom-value:has(:disabled) { opacity: 0.38; }
+
 .pdf-zoom-value input[type="number"] {
+    min-block-size: 42px;
     background: transparent;
     border: 0;
     text-align: end;
+    opacity: 1;
 }
 
 .pdf-zoom-value:has(:focus-visible) {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
 }
 
@@ -198,12 +218,28 @@
 }
 
 .pdf-value input[type="color"] {
-    width: 38px;
+    inline-size: 44px;
     padding: 2px;
 }
 
 .pdf-editor-options small {
-    color: var(--on-surface-variant);
+    color: var(--muted);
+}
+
+@media (max-height: 28rem) {
+    .pdf-toolstrip,
+    .pdf-editor-options {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-block: 6px;
+        scroll-padding-inline: 16px;
+    }
+
+    .pdf-toolstrip > .pdf-toolgroup,
+    .pdf-editor-options > * {
+        flex: none;
+        flex-wrap: nowrap;
+    }
 }
 
 @media (forced-colors: active) {
@@ -212,16 +248,88 @@
         background-color: ButtonText;
     }
 
-    .pdf-icon-button[aria-pressed="true"] {
+    .pdf-icon-button:is([aria-pressed="true"], [aria-expanded="true"]),
+    .pdf-thumbnail[aria-current="page"] {
         outline: 1px solid Highlight;
     }
+}
+
+.pdf-workspace {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+#pdf-sidebar {
+    flex: 0 0 clamp(88px, 28vw, 168px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--panel);
+    border-inline-end: 1px solid var(--divider);
+}
+
+/* Keep the overlay breakpoint in sync with the thumbnail navigation. */
+@media (max-width: 40rem) {
+    #pdf-sidebar {
+        position: absolute;
+        z-index: 1;
+        inset-block: 0;
+        inset-inline-start: 0;
+        inline-size: min(10rem, 55%);
+        border-inline-end-color: var(--control-border);
+    }
+}
+
+#pdf-thumbnails {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 8px;
+    list-style: none;
+}
+
+.pdf-thumbnail {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    width: 100%;
+    padding: 8px 6px 5px;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.8125rem;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+}
+
+.pdf-thumbnail:hover { background: var(--inset); }
+
+.pdf-thumbnail[aria-current="page"] {
+    color: var(--on-selected);
+    background: var(--selected);
+    border-color: var(--primary);
+}
+
+.pdf-thumbnail-preview {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 136px;
+}
+
+.pdf-thumbnail canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    box-shadow: 0 1px 5px rgb(0 0 0 / 24%);
 }
 
 .pdf-stage {
     position: relative;
     flex: 1;
-    min-height: 0;
-    background: var(--surface-container);
+    min-width: 0;
+    background: var(--inset);
 }
 
 #pdf-scroll,
@@ -234,6 +342,8 @@
     overflow: auto;
 }
 
+#pdf-scroll:focus-visible { outline-offset: -2px; }
+
 .pdf-marker-overlay {
     overflow: hidden;
     pointer-events: none;
@@ -242,10 +352,12 @@
 #pdf-viewer-status {
     position: relative;
     width: fit-content;
+    max-inline-size: calc(100% - 24px);
     margin: 24px auto;
     padding: 12px 16px;
-    border-radius: 8px;
-    background: var(--surface-card);
+    border-radius: var(--radius-control);
+    background: var(--panel);
+    overflow-wrap: anywhere;
 }
 
 #pdf-viewer-status:empty {

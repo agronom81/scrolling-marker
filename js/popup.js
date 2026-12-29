@@ -3,6 +3,32 @@ document.getElementById('settings').addEventListener('click', async () => {
 	window.close();
 });
 
+const markerMode = document.getElementById('marker-mode');
+const markerModeStatus = document.getElementById('marker-mode-status');
+let savedMode = markerDefaults.mode;
+
+function showMarkerMode(mode) {
+	savedMode = mode;
+	document.getElementById(mode === 'manual' ? 'mode-manual' : 'mode-auto').checked = true;
+}
+
+chrome.storage.local.get({ mode: markerDefaults.mode }).then(({ mode }) => {
+	showMarkerMode(mode);
+	markerMode.disabled = false;
+}).catch(() => {
+	markerModeStatus.textContent = 'Could not load the marker mode. Reopen the popup to try again.';
+});
+
+markerMode.addEventListener('change', async (event) => {
+	markerModeStatus.textContent = '';
+	try {
+		await chrome.storage.local.set({ mode: event.target.value });
+	} catch {
+		showMarkerMode(savedMode);
+		markerModeStatus.textContent = 'Could not save the marker mode. Try again.';
+	}
+});
+
 const openPdf = document.getElementById('open-pdf');
 const pdfFile = document.getElementById('pdf-file');
 const pdfPopupStatus = document.getElementById('pdf-popup-status');
@@ -75,6 +101,7 @@ function showPdfError(error) {
 }
 
 chrome.storage.local.onChanged.addListener((changes) => {
+	if (Object.hasOwn(changes, 'mode')) showMarkerMode(changes.mode.newValue ?? markerDefaults.mode);
 	if (Object.hasOwn(changes, pdfEnabledKey)) refreshPdfButton().catch(showPdfError);
 });
 refreshPdfButton().catch(showPdfError);
